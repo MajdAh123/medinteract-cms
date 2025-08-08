@@ -53,6 +53,13 @@ export default function VideoDataBuilder() {
     ]);
   };
 
+
+  const deleteEntry = (index: number) => {
+  const updated = entries.filter((_, i) => i !== index);
+  setEntries(updated);
+};  
+
+
   const updateEntryField = <K extends keyof VideoEntry>(
     index: number,
     key: K,
@@ -152,9 +159,17 @@ const copyToClipboard = () => {
             backgroundColor: '#fafafa',
           }}
         >
-          <Typography variant="h6" mb={2}>
-            Entry #{entry.id}
-          </Typography>
+         <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+  <Typography variant="h6">Entry #{entry.id}</Typography>
+  <IconButton
+    color="error"
+    onClick={() => deleteEntry(i)}
+    title="Delete this entry"
+  >
+    <DeleteIcon />
+  </IconButton>
+</Box>
+
 
           <VideoUploader id={`video-uploader-${i}`} onUploaded={(url: string) => setVideoUrl(i, url)} />
 
