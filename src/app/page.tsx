@@ -1,13 +1,14 @@
-'use client';
 
 import {  Typography, AppBar, Toolbar } from '@mui/material';
 import React from 'react';
 import VideoDataBuilder from './components/VideoDataBuilder';
+import DrawerAppBar from './components/appbar';
 
 export default function Home() {
   return (
     <React.Fragment >
-      <AppBar position="fixed" sx={{ backgroundColor: '#4cd3ff' }}>
+      <DrawerAppBar />
+      {/* <AppBar position="fixed" sx={{ backgroundColor: '#4cd3ff' }}>
         <Toolbar>
           <Typography
             sx={{
@@ -23,11 +24,13 @@ export default function Home() {
             MedInteract CMS
           </Typography>
         </Toolbar>
-      </AppBar>
+      </AppBar> */}
+ 
+      {/* <Toolbar /> */}
+       {/* Add this to avoid AppBar overlapping content */}
 
-      <Toolbar /> {/* Add this to avoid AppBar overlapping content */}
-
-      <VideoDataBuilder />
+    
     </React.Fragment>
   );
 }
+

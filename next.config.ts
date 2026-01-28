@@ -15,8 +15,11 @@ const nextConfig = {
     minimumCacheTTL: 60,
     unoptimized: true,
   },
-  basePath: "/cms-medinteract",
-  assetPrefix: "/cms-medinteract",
+  // basePath: "/cms-medinteract",
+  // assetPrefix: "/cms-medinteract",
+  
+
+  
 };
 
 export default nextConfig;
